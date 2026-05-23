@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es" class="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospitalito</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+
+  <script>
+    // Configuración Tailwind con dark mode
+    tailwind.config = { darkMode: 'class' }
+
+    // Aplicar tema guardado en localStorage al cargar
+    if (localStorage.getItem("theme") === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+  </script>
+
+  <style>
+    /* Fondo médico con íconos SVG repetidos */
+    body {
+      background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg opacity='0.07'%3E%3Cpath d='M50 5 L55 25 L75 25 L58 40 L63 60 L50 48 L37 60 L42 40 L25 25 L45 25 Z' fill='%23008CFF'/%3E%3Ccircle cx='80' cy='80' r='12' stroke='%23FF3B3B' stroke-width='4'/%3E%3Crect x='5' y='70' width='18' height='18' rx='3' fill='%2334D399'/%3E%3C/g%3E%3C/svg%3E") repeat;
+      background-size: 150px;
+    }
+
+    /* Animación fade-in */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 1s ease-out, transform 1s ease-out;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-gray-900 dark:to-gray-800 min-h-screen font-sans transition-colors duration-500">
+
+  <!-- Navbar -->
+  <nav class="fixed top-0 left-0 w-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-md shadow-md z-50 transition-colors duration-500">
+    <div class="max-w-6xl mx-auto flex justify-between items-center px-6 py-3">
+      <h1 class="text-2xl font-bold text-blue-700 dark:text-blue-400 flex items-center gap-2">
+        <i class="bx bx-hospital text-3xl"></i> Hospitalito
+      </h1>
+      <ul class="flex gap-6 font-medium text-gray-700 dark:text-gray-200">
+        <li><a href="#servicios" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Servicios</a></li>
+        <li><a href="#stats" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Estadísticas</a></li>
+        <li><a href="#contacto" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Contacto</a></li>
+        <li><a href="login.php" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Inicio de Sesion</a></li>
+      </ul>
+      <!-- Botón dark mode -->
+      <button id="darkToggle" class="ml-4 p-2 rounded-full bg-gray-200 dark:bg-gray-700 hover:scale-110 transition">
+        <i id="darkIcon" class="bx bx-moon text-gray-800 dark:text-yellow-300 text-xl"></i>
+      </button>
+    </div>
+  </nav>
+
+ 
+ 
+<header class="text-center py-24 bg-blue-700 dark:bg-blue-900 text-white shadow-xl rounded-b-3xl mt-14 transition-colors duration-500">
+  <h1 class="text-6xl font-extrabold tracking-wide mb-4 flex items-center justify-center gap-3 
+             bg-gradient-to-r from-white via-blue-200 to-blue-400 dark:from-yellow-200 dark:via-blue-400 dark:to-blue-600 
+             bg-clip-text text-transparent animate-fade-in-scale">
+    <i class="bx bx-hospital text-6xl text-white dark:text-blue-300"></i>
+    Hospitalito
+    <i class="bx bx-heart text-red-500 text-6xl animate-heartbeat"></i>
+  </h1>
+  <div class="h-1 w-40 mx-auto bg-gradient-to-r from-blue-300 via-white to-blue-300 dark:from-yellow-300 dark:to-blue-500 rounded-full shadow-lg mb-6"></div>
+    <nav class="flex items-center justify-between max-w-4xl mx-auto py-2">
+      <div class="flex items-center gap-3">
+       
+     
+       
+      </div>
+      
+    </nav>
+    <div class="mt-6">
+      <p class="text-xl font-medium opacity-95 mb-2">Centro de Salud de Excelencia y Referencia Nacional</p>
+      <p class="text-base opacity-80">Más de 50 años cuidando a la comunidad con innovación, humanidad y prestigio internacional.</p>
+    </div>
+</header>
+
+  <!-- Sección institucional -->
+  <section class="fade-in max-w-3xl mx-auto mt-10 mb-8 bg-white/80 dark:bg-gray-800/80 rounded-2xl shadow-lg p-8 text-center transition-colors duration-500">
+    <h2 class="text-2xl font-semibold text-blue-700 dark:text-blue-400 mb-3">¿Por qué elegirnos?</h2>
+    <p class="text-gray-700 dark:text-gray-300 text-lg mb-2">Hospitalito es reconocido por su excelencia médica, tecnología de vanguardia y atención personalizada. Nuestro equipo multidisciplinario está comprometido con tu bienestar en cada etapa de tu vida.</p>
+    
+  </section>
+
+  <!-- Servicios -->
+  <main id="servicios" class="fade-in max-w-5xl mx-auto p-6 grid md:grid-cols-3 gap-8 mt-2">
+    <div class="bg-white dark:bg-gray-800 p-7 rounded-2xl shadow-xl hover:scale-105 transform transition duration-300 border-t-4 border-blue-600">
+      <i class='bx bx-plus-medical text-blue-600 text-5xl mb-3 animate-bounce'></i>
+      <h2 class="text-xl font-bold mb-2 text-blue-700 dark:text-blue-400">Turnos Online</h2>
+      <p class="text-gray-600 dark:text-gray-300">Solicitá tu turno con nuestros especialistas de manera ágil y segura.</p>
+     
+    </div>
+    <div class="bg-white dark:bg-gray-800 p-7 rounded-2xl shadow-xl hover:scale-105 transform transition duration-300 border-t-4 border-red-500">
+      <i class='bx bx-heart text-red-500 text-5xl mb-3 animate-pulse'></i>
+      <h2 class="text-xl font-bold mb-2 text-red-600">Emergencias</h2>
+      <p class="text-gray-600 dark:text-gray-300">Atención 24/7 con personal altamente capacitado y respuesta inmediata.</p>
+      
+    </div>
+    <div class="bg-white dark:bg-gray-800 p-7 rounded-2xl shadow-xl hover:scale-105 transform transition duration-300 border-t-4 border-green-500">
+      <i class='bx bx-test-tube text-green-500 text-5xl mb-3 animate-spin'></i>
+      <h2 class="text-xl font-bold mb-2 text-green-600">Laboratorio</h2>
+      <p class="text-gray-600 dark:text-gray-300">Resultados digitales, confiables y disponibles en cualquier momento.</p>
+     
+    </div>
+  </main>
+
+  <!-- Estadísticas -->
+  <section id="stats" class="fade-in max-w-5xl mx-auto mt-16 grid md:grid-cols-3 gap-8 text-center">
+    <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg">
+      <h3 class="text-3xl font-bold text-blue-700 dark:text-blue-400">0</h3>
+      <p class="text-gray-600 dark:text-gray-300">Pacientes atendidos</p>
+    </div>
+    <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg">
+      <h3 class="text-3xl font-bold text-green-600">1</h3>
+      <p class="text-gray-600 dark:text-gray-300">Profesionales activos</p>
+    </div>
+    <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg">
+      <h3 class="text-3xl font-bold text-red-600">3+</h3>
+      <p class="text-gray-600 dark:text-gray-300">Años de experiencia</p>
+    </div>
+  </section>
+
+  <!-- Frase motivadora -->
+  <section class="fade-in text-center mt-16 px-4">
+    <blockquote class="italic text-gray-700 dark:text-gray-300 text-lg mb-2">“La salud no lo es todo, pero sin ella todo lo demás es nada.”</blockquote>
+
+  </section>
+
+  <!-- Call to Action -->
+  <section id="contacto" class="fade-in text-center mt-16">
+    <h2 class="text-2xl font-bold text-blue-700 dark:text-blue-400 mb-3">¿Necesitás ayuda o querés contactarnos?</h2>
+    <button class="mt-3 bg-blue-700 hover:bg-blue-800 text-white px-6 py-3 rounded-xl shadow-lg font-semibold">Contactar Ahora</button>
+  </section>
+
+  <!-- Footer -->
+  <footer class="mt-12 py-7 bg-blue-800 dark:bg-gray-900 text-white text-center shadow-inner rounded-t-3xl transition-colors duration-500">
+    <p class="mb-1">&copy; 2025 Hospital San Martín | Excelencia y Prestigio Internacional</p>
+    <small class="opacity-80">Av. Salud 1234, Buenos Aires &bull; Tel: (011) 1234-5678</small>
+  </footer>
+
+  <!-- Script animaciones scroll + dark mode persistente -->
+  <script>
+    // Animaciones scroll
+    const faders = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.2 });
+    faders.forEach(fader => observer.observe(fader));
+
+    // Toggle dark mode con persistencia
+    const toggle = document.getElementById("darkToggle");
+    toggle.addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+      if (document.documentElement.classList.contains("dark")) {
+        localStorage.setItem("theme", "dark");
+      } else {
+        localStorage.setItem("theme", "light");
+      }
+    });
+  </script>
+
+</body>
+</html>
